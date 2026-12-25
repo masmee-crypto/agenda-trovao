@@ -93,19 +93,14 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 color-mix(in srgb,var(--nc
 .topo .tecla,.pe .tecla{min-width:0;width:100%;padding:0;border-radius:14px}
 .topo .tecla{min-height:clamp(50px,14.5vw,66px)}
 .topo .tecla svg{width:26px;height:26px}.pe .tecla svg{width:28px;height:28px}
-.placar{margin:32px 2px 0;padding:12px 14px 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:linear-gradient(170deg,rgba(255,255,255,.17),rgba(12,6,28,.75) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 0 rgba(0,0,0,.55),0 18px 22px -8px rgba(0,0,0,.7)}
-.placar div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;font-weight:800;color:#fff}
-.placar b{font-size:50px;line-height:.95;font-weight:900;font-variant-numeric:tabular-nums;margin-right:7px;letter-spacing:-1px;color:var(--nc);text-shadow:0 1px 0 color-mix(in srgb,var(--nc) 55%,#000),0 2px 0 var(--nd),0 4px 0 var(--nd),0 6px 0 rgba(0,0,0,.6)}
-.placar .a{--nc:#ff6a62;--nd:#7d0710}.placar .r{--nc:#5cf09a;--nd:#06562a}
-.trilho{height:16px;margin-top:11px;border-radius:16px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.4);overflow:hidden;box-shadow:inset 0 3px 4px rgba(0,0,0,.8)}
-.trilho i{display:block;height:100%;border-radius:16px;background:linear-gradient(180deg,#a8ffcb,#22c76a 55%,#0e8f45);box-shadow:inset 0 2px 1px rgba(255,255,255,.7)}
+#est,h2,.sub{position:relative}
 h2{margin:26px 4px 4px;font-size:20px;line-height:1.2;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 h2 .n{margin-left:auto;min-width:40px;text-align:center;border-radius:14px;padding:3px 10px;background:rgba(255,255,255,.18);font-variant-numeric:tabular-nums}
 .sub{margin:0 4px 12px;color:var(--mut);font-size:15px}
 .largo{width:100%;margin-top:14px}
 .cartao{position:relative;isolation:isolate;margin:0 0 11px;padding:7px 9px 9px 16px;border-radius:17px;overflow-wrap:anywhere}
 .cartao::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:17px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(130% 150% at 100% 0,color-mix(in srgb,var(--c2) var(--m2),transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--c) var(--m),#1a1330),color-mix(in srgb,var(--c) calc(var(--m)*.8),var(--card)));border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 color-mix(in srgb,var(--c) 38%,#000),0 12px 16px -6px rgba(0,0,0,.8)}
-.mexe .cartao::after{transform:perspective(620px) rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg))}
+.mexe .cartao::after{transform:perspective(620px) rotateX(var(--gx,0deg))}
 .cartao::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:9px;border-radius:0 6px 6px 0;background:var(--c)}
 /* a cor da fase manda em tudo no cartão: lateral, fundo e botões */
 .f3{--c:var(--ver);--c2:#ff2f9e;--m:46%;--m2:40%;--b1:#ff6a6a;--b2:#d81824;--b3:#a80f1a;--b4:#5d070e;--bt:#fff}
@@ -120,12 +115,27 @@ h2 .n{margin-left:auto;min-width:40px;text-align:center;border-radius:14px;paddi
 .folha.sd b{font-size:18px;letter-spacing:0}
 .folha i{display:flex;align-items:center;justify-content:center;gap:2px;height:20px;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.3px;color:#170a02;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 60%,#fff),var(--nc))}
 .folha .sino{width:13px;height:13px;margin:0;color:#170a02;filter:none}
-/* cartão fechado: todos do mesmo tamanho; o texto é que se ajusta */
-.fe .l1{height:58px}.fe .l1 .abre{min-height:0;max-height:58px;overflow:hidden}
-.fe .quando{height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fe h3{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.fe .l2{height:44px}.fe .l2>*{height:44px;min-height:0;overflow:hidden}
-.quando.per{padding:0 6px;border-radius:7px;background:#c3101f;color:#fff}
+/* cartão fechado: todos com a mesma altura, 76px, e nunca maiores; o texto é que se ajusta */
+.cartao.fe{display:grid;grid-template-columns:48px minmax(0,1fr) 40px 80px;grid-template-rows:37px 27px;gap:3px 7px;align-items:center;height:76px;margin-bottom:7px;padding:4px 8px 5px 15px;border-radius:15px}
+.cartao.fe::after{border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 color-mix(in srgb,var(--c) 38%,#000),0 8px 10px -5px rgba(0,0,0,.8)}
+.cartao.fe::before{top:9px;bottom:9px;width:8px}
+.fe .l1,.fe .l2{display:contents}
+.fe .folha{grid-column:1;grid-row:1/3;align-self:center;width:48px;border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 0 color-mix(in srgb,var(--nc) 60%,#000),0 4px 0 var(--nd),0 8px 9px -3px rgba(0,0,0,.8),0 0 12px -1px color-mix(in srgb,var(--nc) 65%,transparent)}
+.fe .l1 .abre{grid-column:2/4;grid-row:1;height:37px;min-height:0;display:flex;flex-direction:column;justify-content:center;border-radius:5px}
+.fe .quando{flex:none;max-width:100%;height:13px;font-size:11.5px;line-height:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fe .emo{font-size:11.5px;margin-right:4px;vertical-align:-.5px}
+.cartao.fe h3{flex:none;line-height:1.05}
+.fe .muda{grid-column:4;grid-row:1;width:80px;height:32px;min-height:0;padding:0 3px;font-size:13px;border-radius:11px;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),0 3px 0 var(--b4),0 6px 8px -3px rgba(0,0,0,.75)}
+.fe .muda[aria-pressed=true],.fe.prov .muda{display:flex;align-items:center;justify-content:center;gap:2px;font-size:11.5px;padding:0 2px}.fe .muda{white-space:nowrap}.fe.ok .muda[aria-pressed=true]{font-size:10.5px;letter-spacing:-.1px}.fe.ok .muda svg{width:12px;height:12px}.fe .muda svg{flex:none;width:13px;height:14px;margin:0}
+.fe .l2>*{grid-row:2;height:27px;min-height:0}.fe .l2>:first-child{grid-column:2}.fe.ok .l2>:first-child{grid-column:2/4}
+.fe .lemb{grid-column:3;width:40px;border-radius:10px;box-shadow:inset 0 2px 1px rgba(255,255,255,.6),0 3px 0 var(--b4),0 6px 8px -3px rgba(0,0,0,.75)}.fe .lemb .sino{width:17px;height:17px}
+.fe .exc{grid-column:4;display:flex;align-items:center;justify-content:center;gap:3px;width:80px;padding:0;font-size:11.5px;border-radius:10px;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),0 3px 0 #18213d,0 6px 8px -3px rgba(0,0,0,.75)}.fe .exc svg{flex:none;width:14px;height:14px;margin:0}
+.fe .res{border-radius:5px;overflow:hidden}.fe .res span{display:block;font-size:13px;line-height:1.14}
+.fe button.atu{height:27px;min-height:0;padding:0 8px;border-radius:10px;overflow:hidden;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),0 3px 0 var(--u3),0 6px 8px -3px rgba(0,0,0,.75)}
+.fe button.atu .ax{display:block;font-size:14.5px;line-height:1.06}
+/* botão fino, área de toque maior que o desenho */
+.fe .muda,.fe .lemb,.fe .exc{position:relative}
+.fe .muda::before,.fe .lemb::before,.fe .exc::before{content:"";position:absolute;inset:-2px -3px -9px}.fe .muda::before{inset:-7px -4px -3px}
+.quando.per{align-self:flex-start;padding:0 6px;border-radius:6px;background:#c3101f;color:#fff}
 .emo{font-size:17px;line-height:1;vertical-align:-1.5px;margin-right:5px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .abre{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:inherit;border-radius:8px}
 .quando{display:block;font-size:12.5px;line-height:1.2;font-weight:800;color:color-mix(in srgb,var(--c,#fff) 34%,#fff);text-transform:uppercase}
@@ -167,9 +177,7 @@ background:linear-gradient(180deg,var(--b1),var(--b2) 55%,var(--b3));box-shadow:
 .atu{display:block;width:100%;margin:0;padding:8px 11px;border:1.5px solid color-mix(in srgb,var(--u1) 30%,#fff);border-radius:14px;background:linear-gradient(170deg,var(--u1),var(--u2));color:#fff;text-align:left;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),0 4px 0 var(--u3),0 9px 12px -3px rgba(0,0,0,.75)}
 .atu .ax{display:block;font-size:19px;line-height:1.2;text-transform:uppercase;white-space:pre-wrap;overflow-wrap:anywhere}
 .atu .ad{display:block;font-size:14px;line-height:1.25}
-button.atu{display:grid;align-items:center;height:44px;padding:0 9px}
-button.atu .ax{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;font-size:16px;line-height:1.16}
-.mede button.atu .ax{-webkit-line-clamp:none}
+button.atu{display:grid;align-items:center}
 div.atu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .atu .tecla,.ren .tecla{font-size:14px;padding:0 12px;min-height:44px}
 .atu .tecla{font-family:inherit;color:var(--ut);border-color:#fff;background:linear-gradient(180deg,#fff,#e4e6f4);box-shadow:0 3px 0 var(--u3);text-shadow:none}
@@ -253,10 +261,7 @@ dialog::backdrop{background:rgba(3,1,10,.62)}
   </div>
 </section></div>
 
-<div class="placar" aria-live="polite"><div><span class="a"><b id="nab">0</b>EM ABERTO</span><span class="r"><b id="nre">0</b>RESOLVIDAS</span></div><div class="trilho" aria-hidden="true"><i id="bar"></i></div></div>
-<p class="est" id="est" role="status"></p>
-
-<button class="tecla largo" id="inc" hidden>INCLINAR COM O CELULAR</button><p class="est" id="inct" role="status" hidden></p>
+<p class="est" id="est" role="status" style="margin-top:32px!important"></p>
 
 <section id="s-hoje" hidden><h2>Lembretes de hoje <span class="n" id="n-hoje"></span></h2><div id="l-hoje"></div></section>
 
@@ -535,7 +540,6 @@ function agenda(L){
 function tudo(){
   const foco=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
   const T=todos(),h=hoje(),pre=ano+"-"+p2(mes+1);
-  $("nab").textContent=T.filter(i=>!ok(i)).length;$("nre").textContent=T.filter(ok).length;$("bar").style.width=(100*T.filter(ok).length/(T.length||1))+"%";
   calendario(T);
   const lh=T.filter(chegou).sort(ord);$("s-hoje").hidden=!lh.length;$("n-hoje").textContent=lh.length;por("l-hoje",[["",lh]],"h");
   let li,at=false;
@@ -552,16 +556,19 @@ function tudo(){
   if(foco){const e=[...document.querySelectorAll("[data-k]")].find(e=>e.dataset.k===foco);e&&e.focus({preventScroll:true})}
   ajusta();est();
 }
-/* o quadro não cresce: a letra diminui até caber; se nem assim couber, o texto termina em reticências e aparece inteiro ao tocar */
+/* o quadro não cresce: a letra diminui até caber; se nem assim couber, o texto encurta e aparece inteiro ao tocar */
+const CABE={a:[14.5,11.5,25.5],h:[15.5,11.5,25.4],r:[13,11.5,27.5],q:[11.5,9.5]};
 function ajusta(){
-  let L=[...document.querySelectorAll(".fe button.atu .ax,.fe h3,.fe .quando")].map(e=>{const q=e.className==="ax"?"a":e.tagName==="H3"?"h":"q";return{e,q,f:q==="a"?16:q==="h"?15.5:12.5,m:q==="a"?12.5:q==="h"?12.5:10.5}});
-  for(const o of L)o.e.style.fontSize="";
-  const R=document.body.classList,A=L.filter(o=>o.q==="a");R.add("mede");
-  for(const{e}of A)if(e.dataset.t)e.textContent=e.dataset.t;
-  while((L=L.filter(o=>o.f>o.m&&o.e.offsetWidth&&(o.q==="a"?o.e.offsetHeight>41:o.q==="h"?o.e.scrollHeight>o.e.clientHeight+1:o.e.scrollWidth>o.e.clientWidth))).length)for(const o of L){o.f=Math.max(o.m,o.f-.5);o.e.style.fontSize=o.f+"px"}
-  /* não coube nem com a letra menor: encurta o texto, sem cortar letra no meio */
-  for(const{e}of A)if(e.offsetHeight>41){const t=e.dataset.t=e.textContent;let a=0,b=t.length;while(a<b){const m=(a+b+1)>>1;e.textContent=t.slice(0,m).trimEnd()+"…";if(e.offsetHeight>32)b=m-1;else a=m}
-    const c=t.slice(0,a),p=c.lastIndexOf(" ");e.textContent=(a<t.length&&p>a*.6?c.slice(0,p):c).replace(/[\s.,;:]+$/,"")+"…"}
+  const T=[...document.querySelectorAll(".fe button.atu .ax,.fe h3,.fe .res span,.fe .quando")].map(e=>{const q=e.className==="ax"?"a":e.tagName==="H3"?"h":e.className?"q":"r";return{e,q,f:CABE[q][0],m:CABE[q][1],v:CABE[q][2]}}),R=document.body.classList;
+  R.add("mede");
+  for(const o of T){o.e.style.fontSize="";if(o.e.dataset.t)o.e.textContent=o.e.dataset.t}
+  const passa=o=>o.q==="q"?o.e.scrollWidth>o.e.clientWidth:o.e.offsetHeight>o.v;
+  let L=T;while((L=L.filter(o=>o.f>o.m&&o.e.offsetWidth&&passa(o))).length)for(const o of L){o.f=Math.max(o.m,o.f-.5);o.e.style.fontSize=o.f+"px"}
+  let C=T.filter(o=>o.q!=="q"&&o.f===o.m&&passa(o));
+  for(const o of C){o.t=o.e.dataset.t=o.e.textContent;o.a=0;o.b=o.t.length}
+  /* procura o maior pedaço que cabe, em todos ao mesmo tempo */
+  for(let V=C;(V=V.filter(o=>o.a<o.b)).length;){for(const o of V){o.k=(o.a+o.b+1)>>1;o.e.textContent=o.t.slice(0,o.k).trimEnd()+"…"}for(const o of V)o.g=passa(o);for(const o of V)if(o.g)o.b=o.k-1;else o.a=o.k}
+  for(const o of C){const c=o.t.slice(0,o.a),p=c.lastIndexOf(" ");o.e.textContent=(p>o.a*.6?c.slice(0,p):c).replace(/[\s.,;:]+$/,"")+"…"}
   R.remove("mede");
 }
 {let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;ajusta()}})}
@@ -600,34 +607,17 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!escreven
 let diaVisto=hoje();setInterval(()=>{const d=hoje();if(d===diaVisto)return;diaVisto=d;if(escrevendo())espera=true;else tudo()},20000);
 tudo();
 
-/* 3D: os cartões inclinam ao rolar e, onde o aparelho deixa, quando o celular mexe */
+/* 3D: os cartões inclinam de leve ao rolar */
 if(!calmo.matches){
-  const R=document.documentElement,S=R.style;let q=0,y0=scrollY,ex=0,sx=0,sy=0,gx=0,gy=0,px=9,py=9;
+  const R=document.documentElement,S=R.style;let q=0,y0=scrollY,ex=0,gx=0,px=9;
   const lim=(v,m)=>Math.max(-m,Math.min(m,v));
   const passo=()=>{q=0;ex=lim(ex+(scrollY-y0)*.22,8);y0=scrollY;ex*=.86;if(Math.abs(ex)<.08)ex=0;
-    const ax=lim(sx+ex,10);gx+=(ax-gx)*.3;gy+=(sy-gy)*.3;if(Math.abs(ax-gx)<.05)gx=ax;if(Math.abs(sy-gy)<.05)gy=sy;
-    R.classList.toggle("mexe",!!(gx||gy));
-    if(gx!==px||gy!==py){px=gx;py=gy;S.setProperty("--gx",gx.toFixed(2)+"deg");S.setProperty("--gy",gy.toFixed(2)+"deg")}
-    if(ex||gx!==ax||gy!==sy)pede()};
+    gx+=(ex-gx)*.3;if(Math.abs(ex-gx)<.05)gx=ex;
+    R.classList.toggle("mexe",!!gx);
+    if(gx!==px){px=gx;S.setProperty("--gx",gx.toFixed(2)+"deg")}
+    if(ex||gx!==ex)pede()};
   const pede=()=>{q=q||requestAnimationFrame(passo)};
   addEventListener("scroll",pede,{passive:true});pede();
-  /* sensor do celular: só depois de um toque, e a posição da mão vira o zero */
-  const O=window.DeviceOrientationEvent,b=$("inc"),t=$("inct");let zb=null,zg=0,ouve=false,veio=false;
-  const vira=e=>{if(e.beta==null||e.gamma==null)return;veio=true;if(zb===null){zb=e.beta;zg=e.gamma}
-    let db=e.beta-zb,dg=e.gamma-zg;if(dg>90)dg-=180;if(dg<-90)dg+=180;zb+=lim(db,20)*.004;zg+=lim(dg,20)*.004;
-    const nx=lim(-db*.45,9),ny=lim(dg*.45,9);if(Math.abs(nx-sx)>.15||Math.abs(ny-sy)>.15){sx=nx;sy=ny;pede()}};
-  const liga=async()=>{
-    try{if(O.requestPermission&&await O.requestPermission()!=="granted")return false}catch{return false}
-    if(!ouve){ouve=true;addEventListener("deviceorientation",vira)}
-    await new Promise(f=>setTimeout(f,1500));if(!veio){removeEventListener("deviceorientation",vira);ouve=false}return veio};
-  const quer=le("at-incl",0);
-  if(O&&navigator.maxTouchPoints>0){
-    if(quer!==1)b.hidden=false;
-    else if(O.requestPermission)document.addEventListener("click",()=>{liga().then(v=>{b.hidden=v})},{once:true});
-    else liga().then(v=>{b.hidden=v});
-    b.onclick=async()=>{guarda("at-incl",1);t.hidden=false;t.textContent="MEXA O CELULAR DEVAGAR. SE APARECER UM PEDIDO, TOQUE EM PERMITIR.";const v=await liga();
-      if(v){b.hidden=true;t.textContent="INCLINAÇÃO LIGADA."}else{guarda("at-incl",0);t.textContent="AQUI O CELULAR NÃO LIBEROU O SENSOR. OS CARTÕES INCLINAM QUANDO VOCÊ ROLA A TELA."}};
-  }
 }
 }
 </script>

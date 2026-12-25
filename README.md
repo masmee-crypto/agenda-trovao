@@ -11,7 +11,7 @@ Agenda pessoal em português, com calendário 3D que ocupa a tela inteira do cel
 - **Um toque resolve:** o botão ABERTO fica verde, com o sinal de certo. Outro toque desfaz.
 - **Me lembre daqui:** 3, 4, 10, 30 ou quantos dias você quiser. A pendência fica verde até o dia marcado. A partir dele, se não foi resolvida, fica vermelha.
 - **Aviso de data:** se a data da pendência vem antes do lembrete, uma faixa vermelha avisa.
-- **Atualizações à vista:** o que você escreve aparece no cartão, logo abaixo do nome, com letra forte e uma cor bem diferente do fundo: azul no vermelho, vermelho no amarelo.
+- **Atualizações à vista:** o que você escreve aparece num quadro colorido ao lado do sininho, com letra forte e uma cor bem diferente do cartão: azul no vermelho, vermelho no amarelo. O quadro tem sempre o mesmo tamanho: a letra se ajusta, e o texto inteiro aparece ao tocar.
 - **Trocar o nome:** abra a pendência e toque em **TROCAR O NOME**. O nome original fica guardado e pode voltar.
 - **Excluir com volta:** o que sai da agenda fica numa lista e pode voltar.
 - **Trovão:** o som é gerado pelo próprio aparelho. Dá para desligar.

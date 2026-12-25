@@ -104,22 +104,31 @@ h2 .n{margin-left:auto;min-width:40px;text-align:center;border-radius:14px;paddi
 .sub{margin:0 4px 12px;color:var(--mut);font-size:15px}
 .largo{width:100%;margin-top:14px}
 .cartao{position:relative;isolation:isolate;margin:0 0 11px;padding:7px 9px 9px 16px;border-radius:17px;overflow-wrap:anywhere}
-.cartao::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:17px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(165deg,color-mix(in srgb,var(--c) var(--m),#1a1330),color-mix(in srgb,var(--c) calc(var(--m)*.72),var(--card)));border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 color-mix(in srgb,var(--c) 38%,#000),0 12px 16px -6px rgba(0,0,0,.8)}
+.cartao::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:17px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(130% 150% at 100% 0,color-mix(in srgb,var(--c2) var(--m2),transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--c) var(--m),#1a1330),color-mix(in srgb,var(--c) calc(var(--m)*.8),var(--card)));border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 color-mix(in srgb,var(--c) 38%,#000),0 12px 16px -6px rgba(0,0,0,.8)}
 .mexe .cartao::after{transform:perspective(620px) rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg))}
 .cartao::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:9px;border-radius:0 6px 6px 0;background:var(--c)}
 /* a cor da fase manda em tudo no cartão: lateral, fundo e botões */
-.f3{--c:var(--ver);--m:34%;--b1:#ff6a6a;--b2:#d81824;--b3:#a80f1a;--b4:#5d070e;--bt:#fff}
-.f2{--c:var(--lar);--m:27%;--b1:#ffe88f;--b2:#eeb41c;--b3:#c08406;--b4:#5c3d00;--bt:#2a1702}
-.f1{--c:var(--azu);--m:27%;--b1:#6db6ff;--b2:#1f6fdc;--b3:#134aa8;--b4:#0a2763;--bt:#fff}
-.f0{--c:var(--vde);--m:34%;--b1:#2fbf6b;--b2:#128244;--b3:#0b6635;--b4:#053d1e;--bt:#fff}.cartao.ok{--m:17%}
-.l1{display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:9px;align-items:center}
+.f3{--c:var(--ver);--c2:#ff2f9e;--m:46%;--m2:40%;--b1:#ff6a6a;--b2:#d81824;--b3:#a80f1a;--b4:#5d070e;--bt:#fff}
+.f2{--c:var(--lar);--c2:#ff6a13;--m:37%;--m2:40%;--b1:#ffe88f;--b2:#eeb41c;--b3:#c08406;--b4:#5c3d00;--bt:#2a1702}
+.f1{--c:var(--azu);--c2:#8b4dff;--m:38%;--m2:48%;--b1:#6db6ff;--b2:#1f6fdc;--b3:#134aa8;--b4:#0a2763;--bt:#fff}
+.f0{--c:var(--vde);--c2:#00a7d6;--m:40%;--m2:42%;--b1:#2fbf6b;--b2:#128244;--b3:#0b6635;--b4:#053d1e;--bt:#fff}.cartao.ok{--m:22%;--m2:16%}
+.l1{display:grid;grid-template-columns:50px minmax(0,1fr) 84px;gap:9px;align-items:center}
 .l2{display:grid;grid-template-columns:minmax(0,1fr) 48px 84px;gap:9px;align-items:center;margin-top:8px}
 .ok .l2{grid-template-columns:minmax(0,1fr) 84px}
-.folha{align-self:start;text-align:center;border-radius:12px;padding:5px 0 6px;font-weight:800;line-height:1;border:1px solid rgba(255,255,255,.3);background:linear-gradient(170deg,rgba(255,255,255,.3),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 rgba(0,0,0,.5)}
-.folha b{display:block;font-size:20px}.folha i{font-style:normal;font-size:12px}
-.folha .bola{display:block;margin:7px auto 8px;width:20px;height:20px}
+.folha{align-self:start;overflow:hidden;text-align:center;border-radius:14px;line-height:1;transform:translateY(-1px);border:1.5px solid color-mix(in srgb,var(--nc) 80%,#fff);background:linear-gradient(172deg,color-mix(in srgb,var(--nc) 46%,rgba(24,12,52,.95)),rgba(16,8,36,.96) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 0 color-mix(in srgb,var(--nc) 60%,#000),0 6px 0 var(--nd),0 12px 12px -3px rgba(0,0,0,.8),0 0 14px -1px color-mix(in srgb,var(--nc) 65%,transparent)}
+.folha b{display:grid;place-items:center;height:36px;font-size:27px;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--nc);text-shadow:0 1px 0 color-mix(in srgb,var(--nc) 55%,#000),0 2px 0 var(--nd),0 3px 0 #000}
+.folha.sd b{font-size:18px;letter-spacing:0}
+.folha i{display:flex;align-items:center;justify-content:center;gap:2px;height:20px;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.3px;color:#170a02;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 60%,#fff),var(--nc))}
+.folha .sino{width:13px;height:13px;margin:0;color:#170a02;filter:none}
+/* cartão fechado: todos do mesmo tamanho; o texto é que se ajusta */
+.fe .l1{height:58px}.fe .l1 .abre{min-height:0;max-height:58px;overflow:hidden}
+.fe .quando{height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe h3{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.fe .l2{height:44px}.fe .l2>*{height:44px;min-height:0;overflow:hidden}
+.quando.per{padding:0 6px;border-radius:7px;background:#c3101f;color:#fff}
+.emo{font-size:17px;line-height:1;vertical-align:-1.5px;margin-right:5px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .abre{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:inherit;border-radius:8px}
-.quando{display:block;font-size:12.5px;line-height:1.2;font-weight:800;color:color-mix(in srgb,var(--c,#fff) 58%,#fff);text-transform:uppercase}
+.quando{display:block;font-size:12.5px;line-height:1.2;font-weight:800;color:color-mix(in srgb,var(--c,#fff) 34%,#fff);text-transform:uppercase}
 .cartao h3{margin:0;font-size:15.5px;line-height:1.16;font-weight:800;text-transform:uppercase}
 .cartao p,.res{margin:0;color:#f4f1fb;font-size:15px;line-height:1.32}
 .res{min-height:44px;display:flex!important;align-items:center}
@@ -153,15 +162,17 @@ background:linear-gradient(180deg,var(--b1),var(--b2) 55%,var(--b3));box-shadow:
 .gr:first-child{margin-top:4px}
 .esc .tecla{font-size:14px;padding:0 12px;min-height:44px}
 /* a atualização: letra própria, forte, numa placa clara; a cor do texto é sempre bem diferente da cor do cartão */
-.f3{--ut:#0a2fd0}.f2{--ut:#c4001c}.f1{--ut:#a83600}.f0{--ut:#9a0084}
+.f3{--ut:#0a2fd0;--u1:#2c66f5;--u2:#0b2ec4;--u3:#061a75}.f2{--ut:#c4001c;--u1:#dd1a33;--u2:#a80019;--u3:#5e000e}.f1{--ut:#a83600;--u1:#c44b00;--u2:#943200;--u3:#4d1a00}.f0{--ut:#9a0084;--u1:#c01fae;--u2:#7f0a8c;--u3:#430049}
 .atus{display:grid;gap:8px;margin-top:9px}
-.atu{display:block;width:100%;margin:0;padding:7px 11px 6px;border:0;border-left:7px solid var(--ut);border-radius:12px;background:#fff;color:var(--ut);text-align:left;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ut) 45%,#fff),0 4px 0 rgba(0,0,0,.5)}
+.atu{display:block;width:100%;margin:0;padding:8px 11px;border:1.5px solid color-mix(in srgb,var(--u1) 30%,#fff);border-radius:14px;background:linear-gradient(170deg,var(--u1),var(--u2));color:#fff;text-align:left;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),0 4px 0 var(--u3),0 9px 12px -3px rgba(0,0,0,.75)}
 .atu .ax{display:block;font-size:19px;line-height:1.2;text-transform:uppercase;white-space:pre-wrap;overflow-wrap:anywhere}
 .atu .ad{display:block;font-size:14px;line-height:1.25}
-button.atu .ax{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal}
+button.atu{display:grid;align-items:center;height:44px;padding:0 9px}
+button.atu .ax{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;font-size:16px;line-height:1.16}
+.mede button.atu .ax{-webkit-line-clamp:none}
 div.atu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .atu .tecla,.ren .tecla{font-size:14px;padding:0 12px;min-height:44px}
-.atu .tecla{font-family:inherit;color:#fff;border-color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--ut) 78%,#fff),var(--ut));box-shadow:0 3px 0 color-mix(in srgb,var(--ut) 50%,#000);text-shadow:none}
+.atu .tecla{font-family:inherit;color:var(--ut);border-color:#fff;background:linear-gradient(180deg,#fff,#e4e6f4);box-shadow:0 3px 0 var(--u3);text-shadow:none}
 .ren{margin:0 0 10px}.ren .tecla{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}.ren .tecla svg{margin:0}.ren p{margin:10px 0}
 .ren .tecla+.tecla{margin-top:10px}
 #fo-nm{min-height:92px;font-size:20px;font-weight:800;text-transform:uppercase}
@@ -279,23 +290,23 @@ dialog::backdrop{background:rgba(3,1,10,.62)}
 <div class="desf" id="desf" role="status" hidden><span id="desf-t"></span><button class="tecla" id="desf-b">DESFAZER</button></div>
 <script>
 {
-/* exemplos inventados: [urgência 3 a 1, dias a partir da primeira abertura ou null, título, detalhe, o que falta] */
+/* exemplos inventados: [urgência 3 a 1, dias a partir da primeira abertura ou null, título, detalhe, o que falta, desenho] */
 const EXEMPLOS=[
- [3,-2,"Trocar a lâmpada da varanda","Queimou no fim de semana.","Comprar uma lâmpada nova."],
- [3,0,"Regar as plantas da sala","A samambaia é a que mais precisa.","Encher o regador."],
- [2,1,"Devolver o livro na biblioteca","O empréstimo é de duas semanas.","Achar o livro na estante."],
- [2,3,"Bolo de cenoura para o piquenique","Cobertura de chocolate.","Comprar cenoura e ovos."],
- [3,5,"Trancar a bicicleta nova","O cadeado antigo quebrou.","Escolher um cadeado."],
- [1,8,"Noite de jogos de tabuleiro","Cada pessoa leva um jogo.","Escolher o jogo."],
- [1,12,"Assistir à chuva de meteoros","Melhor longe das luzes.","Separar a manta."],
- [2,17,"Aula de violão","Treinar a música nova.","Trocar uma corda."],
- [3,24,"Festa à fantasia","O tema é fundo do mar.","Terminar a fantasia de polvo."],
- [1,31,"Trilha do mirante","Subida leve, uma hora.","Separar água e boné."],
- [3,null,"Consertar a torneira que pinga","Pinga mais de noite.","Comprar a borrachinha."],
- [2,null,"Organizar as fotos das férias","Separar as melhores.","Escolher vinte."],
- [2,null,"Aprender a fazer pão","Começar pela receita simples.","Comprar fermento."],
- [1,null,"Pintar a casinha do cachorro","Azul com telhado amarelo.","Lixar a madeira."],
- [1,null,"Montar o quebra-cabeça de mil peças","As bordas já estão prontas.","Achar a peça do farol."]
+ [3,-2,"Trocar a lâmpada da varanda","Queimou no fim de semana.","Comprar uma lâmpada nova.","💡"],
+ [3,0,"Regar as plantas da sala","A samambaia é a que mais precisa.","Encher o regador.","🪴"],
+ [2,1,"Devolver o livro na biblioteca","O empréstimo é de duas semanas.","Achar o livro na estante.","📚"],
+ [2,3,"Bolo de cenoura para o piquenique","Cobertura de chocolate.","Comprar cenoura e ovos.","🥕"],
+ [3,5,"Trancar a bicicleta nova","O cadeado antigo quebrou.","Escolher um cadeado.","🚲"],
+ [1,8,"Noite de jogos de tabuleiro","Cada pessoa leva um jogo.","Escolher o jogo.","🎲"],
+ [1,12,"Assistir à chuva de meteoros","Melhor longe das luzes.","Separar a manta.","☄️"],
+ [2,17,"Aula de violão","Treinar a música nova.","Trocar uma corda.","🎸"],
+ [3,24,"Festa à fantasia","O tema é fundo do mar.","Terminar a fantasia de polvo.","🐙"],
+ [1,31,"Trilha do mirante","Subida leve, uma hora.","Separar água e boné.","⛰️"],
+ [3,null,"Consertar a torneira que pinga","Pinga mais de noite.","Comprar a borrachinha.","🚰"],
+ [2,null,"Organizar as fotos das férias","Separar as melhores.","Escolher vinte.","📷"],
+ [2,null,"Aprender a fazer pão","Começar pela receita simples.","Comprar fermento.","🍞"],
+ [1,null,"Pintar a casinha do cachorro","Azul com telhado amarelo.","Lixar a madeira.","🐶"],
+ [1,null,"Montar o quebra-cabeça de mil peças","As bordas já estão prontas.","Achar a peça do farol.","🧩"]
 ];
 const $=id=>document.getElementById(id);
 const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -325,7 +336,7 @@ let ano,mes,sel=null,abertos=false,det=null,feitas={},recem=new Set(),some=0,ver
 if(!valida(base)){base=hoje();guarda("at-base",base)}
 let exemplos=le("at-exemplos",true);
 const soma=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
-const DEMO=EXEMPLOS.map(([u,n,t,x,f],k)=>({id:"ex"+(k+1),u,t,x,f,...(n===null?{}:{d:soma(base,n)})}));
+const DEMO=EXEMPLOS.map(([u,n,t,x,f,e],k)=>({id:"ex"+(k+1),u,t,x,f,e,...(n===null?{}:{d:soma(base,n)})}));
 const tudoMesmo=()=>[...(exemplos?DEMO:[]),...Object.entries(meus).filter(([,m])=>m&&typeof m.t==="string").map(([id,m])=>({id,dela:1,u:[1,2,3].includes(m.u)?m.u:1,t:m.t,...(valida(m.d)?{d:m.d}:{})}))].map(nome);
 const reg=id=>marcas[id]||{};
 /* nome que a pessoa escolheu; o original vai junto */
@@ -407,10 +418,10 @@ const falta=n=>n===0?"HOJE":n===1?"AMANHÃ":n>1?"FALTAM "+n+" DIAS":n===-1?"ERA 
 /* anotações em cada pendência */
 const notas=i=>Array.isArray(reg(i.id).n)?reg(i.id).n.filter(x=>x&&typeof x.t==="string"):[];
 let rasc=le("at-rasc",{});
-/* as atualizações logo abaixo do nome: fechado, a mais nova; aberto, todas */
+/* as atualizações logo abaixo do nome: fechado, a mais nova no lugar do resumo; aberto, todas */
 function faixa(i,ab,abrir,k){
   const L=notas(i),g=el("div","atus"),dia=x=>valida(x.d)?br(x.d):"";
-  if(!ab){const x=L[L.length-1],b=el("button","atu");b.type="button";b.dataset.k=k+"a";b.setAttribute("aria-expanded","false");b.onclick=abrir;b.append(el("span","ax",x.t),el("span","ad",dia(x)+(L.length>1?" · MAIS "+(L.length-1)+(L.length>2?" ANTERIORES":" ANTERIOR"):"")));g.append(b);return g}
+  if(!ab){const x=L[L.length-1],b=el("button","atu");b.type="button";b.dataset.k=k+"r";b.setAttribute("aria-expanded","false");b.onclick=abrir;b.append(el("span","ax",x.t));return b}
   for(let p=L.length-1;p>=0;p--){const x=L[p],c=el("div","atu"),q=el("div"),e=el("button","tecla","CORRIGIR");e.type="button";q.append(el("span","ax",x.t),el("span","ad",dia(x)));
     e.onclick=()=>{rasc[i.id]=(rasc[i.id]?rasc[i.id]+"\n":"")+x.t;guarda("at-rasc",rasc);marcas[i.id]={...reg(i.id),n:notas(i).filter((_,z)=>z!==p),em:hoje()};salvar();tudo();const t=$("nota-tx");t&&t.focus({preventScroll:true})};c.append(q,e);g.append(c)}
   return g}
@@ -435,24 +446,24 @@ function escrita(i,k,d){
 }
 let espera=false;const escrevendo=()=>document.activeElement&&document.activeElement.id==="nota-tx";
 function cartao(i,lista){
-  const r=ok(i),l=lb(i),k=lista+i.id,ab=det===k,pv=prov(i),a=el("article","cartao f"+cor(i)+(r?" ok":"")+(pv?" prov":""));
-  const f=el("div","folha");
-  if(i.d){f.append(el("b","",i.d.slice(8)),el("i","",M3[+i.d.slice(5,7)-1]))}else f.append(el("span","bola b"+cor(i)));
+  const r=ok(i),l=lb(i),k=lista+i.id,ab=det===k,pv=prov(i),a=el("article","cartao f"+cor(i)+(r?" ok":"")+(pv?" prov":"")+(ab?"":" fe"));
+  const f=el("div","folha n"+cor(i));
+  if(i.d){f.append(el("b","",i.d.slice(8)),el("i","",M3[+i.d.slice(5,7)-1]))}else{const l=ok(i)?null:lb(i);if(l){const m=el("i");m.append(sino(),M3[+l.slice(5,7)-1]);f.append(el("b","",l.slice(8)),m);f.setAttribute("aria-label","Lembrete em "+br(l))}else{f.classList.add("sd");f.append(el("b","","SEM"),el("i","","DATA"))}}
   const lixo=()=>{const x=el("button","exc");x.type="button";x.dataset.k=lista+"x"+i.id;x.setAttribute("aria-haspopup","dialog");x.setAttribute("aria-label","Excluir da agenda: "+i.t);x.append(lixeira(),"EXCLUIR");x.onclick=()=>porque(i);return x};
   const abrir=()=>{det=ab?null:k;tudo()};
   const t=el("button","abre");t.type="button";t.dataset.k=k+"t";t.setAttribute("aria-expanded",String(ab));t.onclick=abrir;
-  t.append(el("span","quando",r?"RESOLVIDO":pv?"POR ENQUANTO, ATÉ "+curta(rem(i)):chegou(i)?(rem(i)===hoje()?"O LEMBRETE É HOJE":"O LEMBRETE ERA "+curta(rem(i))):i.d?falta(dif(i.d)):i.u===3?"URGENTE":i.u===2?"ATENÇÃO":"TRANQUILO"));const nn=notas(i).length;if(nn)t.firstChild.textContent+=" · "+nn+(nn>1?" ANOTAÇÕES":" ANOTAÇÃO");const tt=el("h3","",i.t);tt.style.display="block";t.append(tt);
+  t.append(el("span","quando",r?"RESOLVIDO":pv?"POR ENQUANTO"+(ab?", ATÉ "+curta(rem(i)):""):chegou(i)?(rem(i)===hoje()?"O LEMBRETE É HOJE":"O LEMBRETE ERA "+curta(rem(i))):i.d?falta(dif(i.d)):i.u===3?"URGENTE":i.u===2?"ATENÇÃO":"TRANQUILO"));const nn=notas(i).length;if(nn>1)t.firstChild.textContent+=" · "+nn+" ANOTAÇÕES";{const e=el("span","emo",i.e||"🔖");e.setAttribute("aria-hidden","true");t.firstChild.prepend(e)}if(!ab&&alerta(i)){t.firstChild.classList.add("per");t.firstChild.lastChild.textContent="DATA "+(i.d<hoje()?"ERA "+curta(i.d):i.d===hoje()?"É HOJE":"É "+curta(i.d))}const tt=el("h3","",i.t);tt.style.display="block";t.append(tt);
   const b=el("button","muda");if(r)b.append(certo(),"RESOLVIDO");else if(pv)b.append(sino(),"ATÉ "+curta(rem(i)));else b.append("ABERTO");b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed",String(r));b.setAttribute("aria-label",(r?"Resolvido, toque para desfazer: ":pv?"Verde por enquanto, até "+br(rem(i))+", toque quando resolver: ":"Em aberto, toque quando resolver: ")+i.t);b.onclick=()=>marcar(i);
   const l1=el("div","l1");l1.append(f,t,b);a.append(l1);
   const clica=c=>{const g=el("button",c);g.type="button";g.dataset.k=lista+"g"+i.id;g.append(sino());g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-label","Me lembre daqui: "+i.t);g.onclick=()=>folha(i);return g};
   {
-    const l2=el("div","l2"),s=el("button","abre res");s.type="button";s.dataset.k=k+"r";s.setAttribute("aria-expanded",String(ab));s.onclick=abrir;
-    s.append(el("span","",ab?"TOCAR PARA FECHAR":i.f||i.x||"Toque para anotar."));l2.append(s);if(!r)l2.append(clica("lemb"));l2.append(lixo());a.append(l2)}
-  if(notas(i).length)a.append(faixa(i,ab,abrir,k));
+    const l2=el("div","l2");let s;if(!ab&&nn)s=faixa(i,ab,abrir,k);else{s=el("button","abre res");s.type="button";s.dataset.k=k+"r";s.setAttribute("aria-expanded",String(ab));s.onclick=abrir;
+    s.append(el("span","",ab?"TOCAR PARA FECHAR":i.f||i.x||"Toque para anotar."))}l2.append(s);if(!r)l2.append(clica("lemb"));l2.append(lixo());a.append(l2)}
+  if(ab&&nn)a.append(faixa(i,ab,abrir,k));
   if(ab){const d=el("div","det");renomeia(i,k,d);if(i.x)d.append(el("p","",i.x));if(i.f&&!r){const p=el("p");p.append(el("b","","Falta: "),i.f);d.append(p)}escrita(i,k,d);a.append(d)}
-  if(l&&!r){const x=el("div","lem"),q=el("button","tecla","TIRAR");q.type="button";q.setAttribute("aria-label","Tirar o lembrete de "+i.t);q.onclick=()=>tirar(i);
+  if(ab&&l&&!r){const x=el("div","lem"),q=el("button","tecla","TIRAR");q.type="button";q.setAttribute("aria-label","Tirar o lembrete de "+i.t);q.onclick=()=>tirar(i);
     const y=el("span","","LEMBRETE: "+br(l)+", "+SEM[dt(l).getDay()]);y.append(el("small","","Para tocar no celular, baixe os lembretes no fim da página."));x.append(sino(),y,q);a.append(x)}
-  if(alerta(i))a.append(el("div","ale",ale(i)));
+  if(ab&&alerta(i))a.append(el("div","ale",ale(i)));
   return a;
 }
 const certo=()=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","4");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");p.setAttribute("d","m4 13 5.500 5.500L20 6.500");s.append(p);return s};
@@ -539,8 +550,22 @@ function tudo(){
   $("l-exc").replaceChildren(...(verExc?ex:[]).map(i=>{const c=el("div","exl"),o=el("div"),x=fora(i),b=el("button","tecla","VOLTAR");b.type="button";b.dataset.k="v"+i.id;b.setAttribute("aria-label","Voltar para a agenda: "+i.t);b.onclick=()=>voltar(i);o.append(el("h3","",i.t),el("p","",MOT[x.m][0].toUpperCase()+MOT[x.m].slice(1)+". Excluída em "+br(x.d)+"."+(i.d?" Data: "+br(i.d)+".":"")));c.append(o,b);return c}));
   cores();$("lim").hidden=!exemplos;
   if(foco){const e=[...document.querySelectorAll("[data-k]")].find(e=>e.dataset.k===foco);e&&e.focus({preventScroll:true})}
-  est();
+  ajusta();est();
 }
+/* o quadro não cresce: a letra diminui até caber; se nem assim couber, o texto termina em reticências e aparece inteiro ao tocar */
+function ajusta(){
+  let L=[...document.querySelectorAll(".fe button.atu .ax,.fe h3,.fe .quando")].map(e=>{const q=e.className==="ax"?"a":e.tagName==="H3"?"h":"q";return{e,q,f:q==="a"?16:q==="h"?15.5:12.5,m:q==="a"?12.5:q==="h"?12.5:10.5}});
+  for(const o of L)o.e.style.fontSize="";
+  const R=document.body.classList,A=L.filter(o=>o.q==="a");R.add("mede");
+  for(const{e}of A)if(e.dataset.t)e.textContent=e.dataset.t;
+  while((L=L.filter(o=>o.f>o.m&&o.e.offsetWidth&&(o.q==="a"?o.e.offsetHeight>41:o.q==="h"?o.e.scrollHeight>o.e.clientHeight+1:o.e.scrollWidth>o.e.clientWidth))).length)for(const o of L){o.f=Math.max(o.m,o.f-.5);o.e.style.fontSize=o.f+"px"}
+  /* não coube nem com a letra menor: encurta o texto, sem cortar letra no meio */
+  for(const{e}of A)if(e.offsetHeight>41){const t=e.dataset.t=e.textContent;let a=0,b=t.length;while(a<b){const m=(a+b+1)>>1;e.textContent=t.slice(0,m).trimEnd()+"…";if(e.offsetHeight>32)b=m-1;else a=m}
+    const c=t.slice(0,a),p=c.lastIndexOf(" ");e.textContent=(a<t.length&&p>a*.6?c.slice(0,p):c).replace(/[\s.,;:]+$/,"")+"…"}
+  R.remove("mede");
+}
+{let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;ajusta()}})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ajusta());
 const vai=n=>{const d=new Date(ano,mes+n,1);ano=d.getFullYear();mes=d.getMonth();sel=null;det=null;recem.clear();tudo()};
 $("ant").onclick=()=>vai(-1);$("pro").onclick=()=>vai(1);
 $("hoje").onclick=()=>{const d=dt(hoje());ano=d.getFullYear();mes=d.getMonth();sel=hoje();det=null;recem.clear();tudo()};

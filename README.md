@@ -11,7 +11,8 @@ Agenda pessoal em português, com calendário 3D que ocupa a tela inteira do cel
 - **Um toque resolve:** o botão ABERTO fica verde, com o sinal de certo. Outro toque desfaz.
 - **Me lembre daqui:** 3, 4, 10, 30 ou quantos dias você quiser. A pendência fica verde até o dia marcado. A partir dele, se não foi resolvida, fica vermelha.
 - **Aviso de data:** se a data da pendência vem antes do lembrete, uma faixa vermelha avisa.
-- **Anotações:** escreva atualizações dentro de cada pendência.
+- **Atualizações à vista:** o que você escreve aparece no cartão, logo abaixo do nome, com letra forte e uma cor bem diferente do fundo: azul no vermelho, vermelho no amarelo.
+- **Trocar o nome:** abra a pendência e toque em **TROCAR O NOME**. O nome original fica guardado e pode voltar.
 - **Excluir com volta:** o que sai da agenda fica numa lista e pode voltar.
 - **Trovão:** o som é gerado pelo próprio aparelho. Dá para desligar.
 - **Vibração:** funciona em celulares Android. O iPhone não aceita vibração vinda de página.
@@ -37,3 +38,5 @@ Todas as pendências que aparecem na primeira abertura são inventadas.
 ## Licença
 
 MIT: qualquer pessoa pode usar, copiar e melhorar, desde que mantenha o aviso de autoria. O texto está no arquivo [LICENSE](LICENSE).
+
+A letra das atualizações é a Baloo 2, de licença aberta (SIL OFL 1.1). O texto está em [LICENCA-DA-LETRA.txt](LICENCA-DA-LETRA.txt).

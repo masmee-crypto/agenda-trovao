@@ -7,8 +7,10 @@ Agenda pessoal em português, com calendário 3D que ocupa a tela inteira do cel
 ## O que ela faz
 
 - **Calendário:** o número do dia fica na cor da urgência. Vermelho é urgente, amarelo pede atenção e azul é tranquilo.
-- **Um toque resolve:** o botão ABERTO passa de vermelho para verde. Outro toque desfaz.
-- **Me lembre daqui:** 3, 4, 10, 30 ou quantos dias você quiser.
+- **Cor em tudo:** a lateral, o fundo e os botões de cada pendência seguem a mesma cor. Dá para reconhecer rolando a tela depressa.
+- **Um toque resolve:** o botão ABERTO fica verde, com o sinal de certo. Outro toque desfaz.
+- **Me lembre daqui:** 3, 4, 10, 30 ou quantos dias você quiser. A pendência fica verde até o dia marcado. A partir dele, se não foi resolvida, fica vermelha.
+- **Aviso de data:** se a data da pendência vem antes do lembrete, uma faixa vermelha avisa.
 - **Anotações:** escreva atualizações dentro de cada pendência.
 - **Excluir com volta:** o que sai da agenda fica numa lista e pode voltar.
 - **Trovão:** o som é gerado pelo próprio aparelho. Dá para desligar.
